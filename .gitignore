@@ -1,0 +1,11 @@
+.vs/
+**/bin/
+**/obj/
+*.user
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+logs/
+TestResults/
