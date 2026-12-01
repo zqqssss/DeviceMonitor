@@ -119,6 +119,21 @@
 - 文档产出：`DOMAIN_MODEL.md`、`TRANSFER_PLAN.md`。
 - 说明：当前采用演示版最小模型，具体状态、指标和权限仍需结合公司实际 SOP 修正。
 
+### 2026-12-01 · C-02 完成煤批实体
+
+- 完成内容：创建 `CoalBatch` 实体，并加入 `DeviceMonitorDbContext.CoalBatches`。
+- 业务字段：批次号、矿点、供应商、煤种、车号、入厂时间、系统登记时间、软删除标记和备注。
+- 验收状态：解决方案构建成功，0 个错误；保留 3 个 CS8618 可空类型警告，按用户当前标准暂不阻塞进度。
+- 产出文件：`Entities/CoalBatch.cs`、`Data/DeviceMonitorDbContext.cs`。
+
+### 2026-12-01 · C-03 完成煤样实体和状态枚举
+
+- 完成内容：创建 `SampleStatus` 枚举和 `CoalSample` 实体，并加入 `DeviceMonitorDbContext.CoalSamples`。
+- 状态枚举：已登记、已采样、制样中、待化验、化验中、已化验、已留样、已流转、已销毁、已作废。
+- 煤样字段：样品编码、煤批外键、样品类型、采样地点、采样人、采样时间、状态、软删除、登记时间、更新时间和备注。
+- 验收状态：煤样相关 CS8618 警告已消除；当前仅保留煤批原有 3 个警告，0 个错误。
+- 产出文件：`Entities/SampleStatus.cs`、`Entities/CoalSample.cs`、`Data/DeviceMonitorDbContext.cs`。
+
 ## 记录格式
 
 每条记录包含：

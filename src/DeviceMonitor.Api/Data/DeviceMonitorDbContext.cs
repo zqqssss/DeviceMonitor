@@ -25,4 +25,6 @@ public sealed class DeviceMonitorDbContext : DbContext
 
     public DbSet<CoalBatch> CoalBatches => Set<CoalBatch>();
 
+    public DbSet<CoalSample> CoalSamples => Set<CoalSample>();
+
 }

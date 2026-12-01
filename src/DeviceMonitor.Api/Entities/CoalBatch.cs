@@ -1,9 +1,9 @@
-﻿//煤料批次
-
-
-
+﻿
 namespace DeviceMonitor.Api.Entities
 {
+    /// <summary>
+    /// 煤料批次
+    /// </summary>
     public sealed class CoalBatch
     {
         //主键
