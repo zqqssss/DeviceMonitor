@@ -1,3 +1,4 @@
+using DeviceMonitor.Api.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace DeviceMonitor.Api.Data;
@@ -5,7 +6,7 @@ namespace DeviceMonitor.Api.Data;
 /// <summary>
 /// DeviceMonitor 应用的 EF Core 数据库上下文。
 /// 负责建立与 PostgreSQL 的连接，并通过 DbSet 暴露业务实体。
-/// 当前只保留数据库框架配置，设备、遥测等业务实体由开发者后续添加。
+/// 当前只保留数据库框架配置，煤批、煤样等业务实体由开发者后续添加。
 /// </summary>
 public sealed class DeviceMonitorDbContext : DbContext
 {
@@ -21,5 +22,7 @@ public sealed class DeviceMonitorDbContext : DbContext
         : base(options)
     {
     }
+
+    public DbSet<CoalBatch> CoalBatches => Set<CoalBatch>();
 
 }
