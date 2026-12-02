@@ -10,10 +10,10 @@ namespace DeviceMonitor.Api.Entities
         public long Id { get; set; }
 
         //批次号
-        public string BatchNo { get; set; }
+        public string BatchNo { get; set; } = string.Empty;
 
         //矿点名称
-        public string MineSource { get; set; }
+        public string MineSource { get; set; } = string.Empty;
 
         //供应商名称
         public string SupplierName { get; set; } = string.Empty;
@@ -22,18 +22,18 @@ namespace DeviceMonitor.Api.Entities
         public string CoalType { get; set; } = string.Empty;
 
         //运输车辆编号
-        public string VehicleNo { get; set; }
+        public string? VehicleNo { get; set; }
 
         //业务入场时间
-        public DateTime ArrivalAt { get; set; }
+        public DateTimeOffset ArrivalAt { get; set; }
 
         //登记时间
-        public DateTime CreatedAtUtc { get; set; }
+        public DateTimeOffset CreatedAtUtc { get; set; } = DateTimeOffset.UtcNow;
 
         //软删除
         public bool IsDeleted { get; set; }
 
         //标注(可为空)
-        public string Remark { get; set; } = string.Empty;
+        public string? Remark { get; set; }
     }
 }

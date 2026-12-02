@@ -134,6 +134,33 @@
 - 验收状态：煤样相关 CS8618 警告已消除；当前仅保留煤批原有 3 个警告，0 个错误。
 - 产出文件：`Entities/SampleStatus.cs`、`Entities/CoalSample.cs`、`Data/DeviceMonitorDbContext.cs`。
 
+### 2026-12-02 · 进度检查点
+
+- 当前完成：`C-01`、`C-02`、`C-03`。
+- 下一步：`C-04` 煤批和煤样 DTO。
+- 当前构建：0 个警告，0 个错误。
+- 工作区状态：已推送，`main` 与 `origin/main` 同步。
+- 跟踪规则：以清单和代码为准，允许一天完成多个任务。
+- 跟踪修正：原 12/02 计划中的数据库约束未完成，补记为 `C-02A`；下一步优先完成，再进入 `C-05`。
+
+### 2026-12-02 · C-04 完成煤批和煤样 DTO
+
+- 完成内容：创建煤批、煤样请求 DTO、响应 DTO 和分页响应 DTO。
+- 命名修正：`CreatCoalBatchRequest` 修正为 `CreateCoalBatchRequest`，`VechVehicleNo` 修正为 `VehicleNo`。
+- 类型统一：煤批和煤样时间字段统一为 `DateTimeOffset`。
+- 可空类型：统一 `VehicleNo`、`SampledBy`、`SampledAt`、`UpdatedAtUtc` 和 `Remark` 等可选字段。
+- 构建验证：0 个警告，0 个错误。
+- 产出文件：`Dtos/CoalBatchDtos.cs`、`Dtos/CoalSampleDtos.cs`、`Entities/CoalBatch.cs`、`Entities/CoalSample.cs`。
+
+### 2026-12-02 · C-02A 完成 EF Core 数据库约束
+
+- 完成内容：配置煤批和煤样表名、字段最大长度、必填字段、唯一索引、软删除查询过滤和外键关系。
+- 关键修正：将唯一索引过滤字段拼写从 `IsDelted` 修正为 `IsDeleted`；为煤批补充 `ToTable("coal_batches")`；批次号长度统一为 64。
+- 软删除：煤批编号和样品编码的唯一索引只约束未删除记录，普通查询自动过滤软删除记录。
+- 外键：一个煤批可关联多个煤样，煤样通过 `CoalBatchId` 关联煤批，删除行为使用 `Restrict`。
+- 构建验证：0 个警告，0 个错误。
+- 产出文件：`Data/DeviceMonitorDbContext.cs`。
+
 ## 记录格式
 
 每条记录包含：

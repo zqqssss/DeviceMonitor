@@ -21,10 +21,10 @@
         public string? SamplingLocation { get; set; }
 
         //采样人
-        public string SampledBy { get; set; } = string.Empty;
+        public string? SampledBy { get; set; }
 
         //采样时间
-        public DateTimeOffset SampledAt { get; set; }
+        public DateTimeOffset? SampledAt { get; set; }
 
         //煤样状态
         public SampleStatus Status { get; set; } = SampleStatus.Registered;
@@ -33,13 +33,13 @@
         public bool IsDeleted { get; set; }
 
         //系统登记时间
-        public DateTimeOffset? CreatedAtUtc { get; set; }
+        public DateTimeOffset CreatedAtUtc { get; set; } = DateTimeOffset.UtcNow;
 
         //最后更新时间
-        public DateTimeOffset? UpdatedAtUtc { get;set; }
+        public DateTimeOffset? UpdatedAtUtc { get; set; }
 
         //标注
-        public string Remark { get; set; } = string.Empty;
+        public string? Remark { get; set; }
 
         //导航到批次
         public CoalBatch? CoalBatch { get; set; }
